@@ -214,6 +214,7 @@ export class MQTTThingPlatform {
       onOff: { onOff: bool('on') },
       levelControl: { currentLevel: Math.max(1, getNumber('brightness', 2.54) ?? getNumber('bri', 2.54) ?? 254), minLevel: 1, maxLevel: 254 },
       colorControl: {
+        colorMode: 2,
         colorTemperatureMireds: getNumber('colorTemperature') ?? config.minColorTemperature ?? 140,
         colorTempPhysicalMinMireds: config.minColorTemperature ?? 140,
         colorTempPhysicalMaxMireds: config.maxColorTemperature ?? 500,
@@ -227,6 +228,7 @@ export class MQTTThingPlatform {
       onOff: { onOff: bool('on') },
       levelControl: { currentLevel: Math.max(1, getNumber('brightness', 2.54) ?? getNumber('bri', 2.54) ?? 254), minLevel: 1, maxLevel: 254 },
       colorControl: {
+        colorMode: 0,
         currentHue: getNumber('hue', 254 / 360) ?? 0,
         currentSaturation: getNumber('saturation', 254 / 100) ?? getNumber('sat', 254 / 100) ?? 0,
         ...matterXyFromHsv(state.hue ?? 0, state.saturation ?? state.sat ?? 0, state.brightness ?? state.bri ?? 100),
@@ -312,6 +314,7 @@ export class MQTTThingPlatform {
           const hsv = hsvFromMatterXy(args.targetX, args.targetY);
           thing.setMatterColor(hsv.hue, hsv.saturation);
           await matter.updateAccessoryState(uuid, 'colorControl', {
+            colorMode: 1,
             currentX: Math.max(0, Math.min(65535, Math.round(args.targetX))),
             currentY: Math.max(0, Math.min(65535, Math.round(args.targetY))),
           });
@@ -370,10 +373,10 @@ function matterUpdateFor(type, property, value, currentState = {}) {
     bri: ['levelControl', { currentLevel: Math.max(1, Math.round(Number(value) * 254 / 100)) }],
     currentRelativeHumidity: ['relativeHumidityMeasurement', { measuredValue: Math.round(Number(value) * 100) }],
     currentTemperature: ['temperatureMeasurement', { measuredValue: Math.round(Number(value) * 100) }],
-    colorTemperature: ['colorControl', { colorTemperatureMireds: Number(value) }],
-    hue: ['colorControl', { currentHue: Math.round(Number(value) * 254 / 360), ...xy }],
-    saturation: ['colorControl', { currentSaturation: Math.round(Number(value) * 254 / 100), ...xy }],
-    sat: ['colorControl', { currentSaturation: Math.round(Number(value) * 254 / 100), ...xy }],
+    colorTemperature: ['colorControl', { colorMode: 2, colorTemperatureMireds: Number(value) }],
+    hue: ['colorControl', { colorMode: 0, currentHue: Math.round(Number(value) * 254 / 360), ...xy }],
+    saturation: ['colorControl', { colorMode: 0, currentSaturation: Math.round(Number(value) * 254 / 100), ...xy }],
+    sat: ['colorControl', { colorMode: 0, currentSaturation: Math.round(Number(value) * 254 / 100), ...xy }],
     motionDetected: ['occupancySensing', { occupancy: { occupied: !!value } }],
     contactSensorState: ['booleanState', { stateValue: !!value }],
     leakDetected: ['booleanState', { stateValue: !!value }],
