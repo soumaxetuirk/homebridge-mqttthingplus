@@ -1,0 +1,17 @@
+<div class="mqttthingplus-ui">
+  <div class="mb-3">
+    <h2>MQTT-Thing+ Configuration</h2>
+    <p class="text-muted">Device settings and MQTT topics are grouped by device. Enable <strong>Use custom script to evaluate</strong> below a topic to transform its message. Existing topic strings and <code>{ topic, apply }</code> values are loaded into the matching fields.</p>
+  </div>
+  <div id="mqttthingplus-form-status" aria-live="polite"></div>
+  <div id="mqttthingplus-form"></div>
+</div>
+
+<style>
+  .mqttthingplus-ui .form-text { color: var(--bs-secondary-color, #6c757d); }
+  body.dark-mode .mqttthingplus-ui .form-text,
+  body.config-ui-x-dark .mqttthingplus-ui .form-text,
+  body[class*="dark"] .mqttthingplus-ui .form-text { color: #dee2e6 !important; }
+</style>
+
+<script src="mqttthingplus.js"></script>

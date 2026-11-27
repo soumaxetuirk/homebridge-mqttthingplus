@@ -1,0 +1,2145 @@
+{
+    "pluginAlias": "mqttthingplus",
+    "pluginType": "platform",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "name": {
+                "type": "string",
+                "title": "Platform Name",
+                "default": "mqttthingplus"
+            },
+            "devices": {
+                "type": "array",
+                "title": "Devices",
+                "description": "Move existing mqttthing accessory entries into this list. Their settings remain unchanged.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "title": "Device Type",
+                            "description": "Choose the HomeKit device type to show its matching settings.",
+                            "placeholder": "lightbulb",
+                            "oneOf": [
+                                {
+                                    "title": "Air Pressure Sensor",
+                                    "enum": [
+                                        "airPressureSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Air Purifier",
+                                    "enum": [
+                                        "airPurifier"
+                                    ]
+                                },
+                                {
+                                    "title": "Air Quality Sensor",
+                                    "enum": [
+                                        "airQualitySensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Carbon Dioxide Sensor",
+                                    "enum": [
+                                        "carbonDioxideSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Contact Sensor",
+                                    "enum": [
+                                        "contactSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Door",
+                                    "enum": [
+                                        "door"
+                                    ]
+                                },
+                                {
+                                    "title": "Doorbell",
+                                    "enum": [
+                                        "doorbell"
+                                    ]
+                                },
+                                {
+                                    "title": "Fan",
+                                    "enum": [
+                                        "fan"
+                                    ]
+                                },
+                                {
+                                    "title": "Fanv2",
+                                    "enum": [
+                                        "fanv2"
+                                    ]
+                                },
+                                {
+                                    "title": "Garage door opener",
+                                    "enum": [
+                                        "garageDoorOpener"
+                                    ]
+                                },
+                                {
+                                    "title": "Heater Cooler",
+                                    "enum": [
+                                        "heaterCooler"
+                                    ]
+                                },
+                                {
+                                    "title": "Humidity Sensor",
+                                    "enum": [
+                                        "humiditySensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Irrigation System",
+                                    "enum": [
+                                        "irrigationSystem"
+                                    ]
+                                },
+                                {
+                                    "title": "Leak Sensor",
+                                    "enum": [
+                                        "leakSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb",
+                                    "enum": [
+                                        "lightbulb"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - on/off",
+                                    "enum": [
+                                        "lightbulb-OnOff"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - white dimmable (0-100)",
+                                    "enum": [
+                                        "lightbulb-Dimmable"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - white dimmable (0-255)",
+                                    "enum": [
+                                        "lightbulb-White"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - white with variable colour temperature",
+                                    "enum": [
+                                        "lightbulb-ColTemp"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - colour (separate topics)",
+                                    "enum": [
+                                        "lightbulb-Colour"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - HSV",
+                                    "enum": [
+                                        "lightbulb-HSV"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - RGB",
+                                    "enum": [
+                                        "lightbulb-RGB"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - RGBW",
+                                    "enum": [
+                                        "lightbulb-RGBW"
+                                    ]
+                                },
+                                {
+                                    "title": "Light bulb - RGBWW",
+                                    "enum": [
+                                        "lightbulb-RGBWW"
+                                    ]
+                                },
+                                {
+                                    "title": "Light Sensor",
+                                    "enum": [
+                                        "lightSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Lock Mechanism",
+                                    "enum": [
+                                        "lockMechanism"
+                                    ]
+                                },
+                                {
+                                    "title": "Microphone",
+                                    "enum": [
+                                        "microphone"
+                                    ]
+                                },
+                                {
+                                    "title": "Motion Sensor",
+                                    "enum": [
+                                        "motionSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Occupancy Sensor",
+                                    "enum": [
+                                        "occupancySensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Outlet",
+                                    "enum": [
+                                        "outlet"
+                                    ]
+                                },
+                                {
+                                    "title": "Security System",
+                                    "enum": [
+                                        "securitySystem"
+                                    ]
+                                },
+                                {
+                                    "title": "Smoke Sensor",
+                                    "enum": [
+                                        "smokeSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Speaker",
+                                    "enum": [
+                                        "speaker"
+                                    ]
+                                },
+                                {
+                                    "title": "StatelessProgrammableSwitch",
+                                    "enum": [
+                                        "statelessProgrammableSwitch"
+                                    ]
+                                },
+                                {
+                                    "title": "Switch",
+                                    "enum": [
+                                        "switch"
+                                    ]
+                                },
+                                {
+                                    "title": "Television",
+                                    "enum": [
+                                        "television"
+                                    ]
+                                },
+                                {
+                                    "title": "Temperature Sensor",
+                                    "enum": [
+                                        "temperatureSensor"
+                                    ]
+                                },
+                                {
+                                    "title": "Thermostat",
+                                    "enum": [
+                                        "thermostat"
+                                    ]
+                                },
+                                {
+                                    "title": "Valve",
+                                    "enum": [
+                                        "valve"
+                                    ]
+                                },
+                                {
+                                    "title": "Weather Station",
+                                    "enum": [
+                                        "weatherStation"
+                                    ]
+                                },
+                                {
+                                    "title": "Window",
+                                    "enum": [
+                                        "window"
+                                    ]
+                                },
+                                {
+                                    "title": "Window Covering",
+                                    "enum": [
+                                        "windowCovering"
+                                    ]
+                                }
+                            ],
+                            "required": true
+                        },
+                        "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "required": true,
+                            "title": "Name",
+                            "description": "Name of accessory, as displayed in HomeKit."
+                        },
+                        "url": {
+                            "type": "string",
+                            "title": "URL",
+                            "description": "URL of MQTT server (optional), default: mqtt://localhost:1883",
+                            "placeholder": "mqtt://localhost:1883"
+                        },
+                        "username": {
+                            "type": "string",
+                            "required": false,
+                            "title": "Username",
+                            "description": "Username for MQTT server (optional)"
+                        },
+                        "password": {
+                            "type": "string",
+                            "required": false,
+                            "title": "Password",
+                            "description": "Password for MQTT server (optional)"
+                        },
+                        "mqttOptions": {
+                            "type": "object",
+                            "title": "MQTT Options",
+                            "properties": {
+                                "keepalive": {
+                                    "type": "integer",
+                                    "title": "Keep Alive",
+                                    "description": "Keep alive interval (seconds), or 0 to disable",
+                                    "placeholder": 0
+                                }
+                            }
+                        },
+                        "mqttPubOptions": {
+                            "type": "object",
+                            "title": "MQTT Publish Options",
+                            "properties": {
+                                "retain": {
+                                    "type": "boolean",
+                                    "title": "Retain",
+                                    "description": "Publishing - set Retain flag"
+                                }
+                            }
+                        },
+                        "logMqtt": {
+                            "type": "boolean",
+                            "readOnly": false,
+                            "writeOnly": false,
+                            "title": "Log MQTT",
+                            "description": "Set to true to enable MQTT logging for this accessory"
+                        },
+                        "codec": {
+                            "type": "string",
+                            "title": "Codec",
+                            "description": "Filename of JavaScript file implementing codec"
+                        },
+                        "debounceRecvms": {
+                            "type": "integer",
+                            "title": "Receive Debounce (ms)",
+                            "description": "Whenever receiving a message on any configured topic, wait for the number of milliseconds specified before notifying Homekit. If a subsequent message is received during the debounce period, the debounce timer is restarted. This can be useful to filter extraneous notification messages from accessories."
+                        },
+                        "optimizePublishing": {
+                            "type": "boolean",
+                            "title": "Optimize Publishing",
+                            "description": "Set to true to suppress republishing of the previously-published value (on each topic)"
+                        },
+                        "topics": {
+                            "type": "object",
+                            "title": "Topics",
+                            "properties": {
+                                "getOnline": {
+                                    "description": "Topic used to notify mqttthing of 'online' status",
+                                    "type": "string"
+                                },
+                                "getAirPressure": {
+                                    "description": "Topic used to notify mqttthing of 'air pressure'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getSwitch": {
+                                    "description": "Topic used to notify mqttthing of switch state",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','statelessProgrammableSwitch'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRotationMode": {
+                                    "description": "Topic used to notify mqttthing of 'rotation mode'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRotationMode": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'rotation mode'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "setHSV": {
+                                    "type": "string",
+                                    "description": "In HSV mode, control topic published by mqttthing with comma-separated hue (0-360), saturation (0-100) and value (0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-HSV'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getHSV": {
+                                    "description": "In HSV mode, status topic used to notify mqttthing of comma-separated hue (0-360), saturation (0-100) and value (0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-HSV'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRGB": {
+                                    "description": "In RGB mode, topic to notify mqttthing of comma-separated red, green and blue",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGB'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRGB": {
+                                    "type": "string",
+                                    "description": "In RGB mode, control topic published by mqttthing with comma-separated red, green and blue (all 0-255)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGB'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getRGBW": {
+                                    "description": "In RGBW mode, topic to notify mqttthing of comma-separated red, green, blue and white",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGBW'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRGBW": {
+                                    "type": "string",
+                                    "description": "In RGBW mode, control topic published by mqttthing with comma-separated red, green, blue and white (all 0-255)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGBW'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getRGBWW": {
+                                    "description": "In RGBWW mode, topic to notify mqttthing of comma-separated red, green, blue, warm_white and cold_white",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRGBWW": {
+                                    "type": "string",
+                                    "description": "In RGBWW mode, control topic published by mqttthing with comma-separated red, green, blue, warm_white and cold_white (all 0-255)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getWhite": {
+                                    "description": "Topic used to notify mqttthing of white level (0-255) - can be used with getRGB for RGBW with separately-published white level",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-White','lightbulb-RGB'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setWhite": {
+                                    "type": "string",
+                                    "description": "Control topic published by mqttthing with white level (0-255) - can be used with getRGB for RGBW with separately-published white level",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-White','lightbulb-RGB'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getWatts": {
+                                    "description": "Topic used to notify mqttthing of 'current consumption' [Watts] (optional, Eve-App-only)",
+                                    "condition": {
+                                        "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getVolts": {
+                                    "description": "Topic used to notify mqttthing of 'voltage' [Volts] (optional, Eve-App-only)",
+                                    "condition": {
+                                        "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getAmperes": {
+                                    "description": "Topic used to notify mqttthing of 'electricCurrent' [Amperes] (optional, Eve-App-only)",
+                                    "condition": {
+                                        "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getTotalConsumption": {
+                                    "description": "Topic used to notify mqttthing of 'electricCurrent' [Amperes] (optional, Eve-App-only)",
+                                    "condition": {
+                                        "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target alarm state'",
+                                    "condition": {
+                                        "functionBody": "return ['securitySystem'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetState": {
+                                    "description": "Topic that may be published to notify HomeKit that the target alarm state has been changed externally.",
+                                    "condition": {
+                                        "functionBody": "return ['securitySystem'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentState": {
+                                    "description": "Topic used to notify mqttthing that an alarm state has been achieved. HomeKit will expect current state to end up matching target state.",
+                                    "condition": {
+                                        "functionBody": "return ['securitySystem'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setActiveInput": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'active input source' (optional).",
+                                    "condition": {
+                                        "functionBody": "return ['television'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getActiveInput": {
+                                    "description": "Topic used to notify mqttthing of 'active input source' (optional).",
+                                    "condition": {
+                                        "functionBody": "return ['television'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getWeatherCondition": {
+                                    "description": "Topic used to notify mqttthing of 'weather condition' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRain1h": {
+                                    "description": "Topic used to notify mqttthing of 'rain [mm] in last 1h' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRain24h": {
+                                    "description": "Topic used to notify mqttthing of 'rain [mm] in last 24h' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getUVIndex": {
+                                    "description": "Topic used to notify mqttthing of 'UV index' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getVisibility": {
+                                    "description": "Topic used to notify mqttthing of 'visibility [km]' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getWindDirection": {
+                                    "description": "Topic used to notify mqttthing of 'wind direction' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getWindSpeed": {
+                                    "description": "Topic used to notify mqttthing of 'wind speed [km/h]' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getmaxWind": {
+                                    "type": "string",
+                                    "description": "Topic used to notify mqttthing of 'wind speed [km/h]' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getDewPoint": {
+                                    "description": "Topic used to notify mqttthing of 'DewPoint' (optional, Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getActive": {
+                                    "description": "Topic used to notify mqttthing of 'active'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fanv2','faucet','heaterCooler','humidifierDehumidifier','irrigationSystem','valve','cameraEventRecordingManagement','television','televisionSpeaker','targetControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setActive": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'active' state",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fanv2','faucet','heaterCooler','humidifierDehumidifier','irrigationSystem','valve','cameraEventRecordingManagement','television','televisionSpeaker','targetControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getAirQuality": {
+                                    "description": "Topic used to notify mqttthing of 'air quality'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getAirQualityPPM": {
+                                    "description": "Topic used to notify mqttthing of 'air quality voc in ppm' (Eve-only)",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setDuration": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'default duration (seconds)' (optional, with external timer)",
+                                    "condition": {
+                                        "functionBody": "return ['valve'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getDuration": {
+                                    "description": "Topic used to notify mqttthing of 'default duration (seconds)' (optional, with external timer)",
+                                    "condition": {
+                                        "functionBody": "return ['valve'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getBatteryLevel": {
+                                    "description": "Topic used to notify mqttthing of 'battery level'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor','airQualitySensor','batteryService','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonDioxideDetected": {
+                                    "description": "Topic used to notify mqttthing of 'carbon dioxide detected'",
+                                    "condition": {
+                                        "functionBody": "return ['carbonDioxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonDioxideLevel": {
+                                    "description": "Topic used to notify mqttthing of 'carbon dioxide level'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor','carbonDioxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonDioxidePeakLevel": {
+                                    "description": "Topic used to notify mqttthing of 'carbon dioxide peak level'",
+                                    "condition": {
+                                        "functionBody": "return ['carbonDioxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonMonoxideDetected": {
+                                    "description": "Topic used to notify mqttthing of 'carbon monoxide detected'",
+                                    "condition": {
+                                        "functionBody": "return ['carbonMonoxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonMonoxideLevel": {
+                                    "description": "Topic used to notify mqttthing of 'carbon monoxide level'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor','carbonMonoxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCarbonMonoxidePeakLevel": {
+                                    "description": "Topic used to notify mqttthing of 'carbon monoxide peak level'",
+                                    "condition": {
+                                        "functionBody": "return ['carbonMonoxideSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getChargingState": {
+                                    "description": "Topic used to notify mqttthing of 'charging state'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor','airQualitySensor','batteryService','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getContactSensorState": {
+                                    "description": "Topic used to notify mqttthing of 'contact sensor state'",
+                                    "condition": {
+                                        "functionBody": "return ['contactSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCoolingThresholdTemperature": {
+                                    "description": "Topic used to notify mqttthing of 'cooling threshold temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setCoolingThresholdTemperature": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'cooling threshold temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getCurrentAmbientLightLevel": {
+                                    "description": "Topic used to notify mqttthing of 'current ambient light level'",
+                                    "condition": {
+                                        "functionBody": "return ['lightSensor','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentDoorState": {
+                                    "description": "Topic used to notify mqttthing of 'current door state' (from 'door current values'). Use either 'current door state' or 'door moving'.",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener','lockManagement'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getDoorMoving": {
+                                    "description": "Topic used to notify mqttthing whether or not the door is moving (as a simpler alternative to getCurrentDoorState). Use either 'current door state' or 'door moving'.",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentAirPurifierState": {
+                                    "description": "Topic used to notify mqttthing of 'current air purifier state'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentFanState": {
+                                    "description": "Topic used to notify mqttthing of 'current fan state'",
+                                    "condition": {
+                                        "functionBody": "return ['fanv2'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentHeaterCoolerState": {
+                                    "description": "Topic used to notify mqttthing of 'current heater cooler state'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentHeatingCoolingState": {
+                                    "description": "Topic used to notify mqttthing of 'current heating cooling state'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentHorizontalTiltAngle": {
+                                    "description": "Topic used to notify mqttthing of 'current horizontal tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentPosition": {
+                                    "description": "Topic used to notify mqttthing of 'current position'",
+                                    "condition": {
+                                        "functionBody": "return ['door','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentRelativeHumidity": {
+                                    "description": "Topic used to notify mqttthing of 'current relative humidity'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor','humidifierDehumidifier','humiditySensor','thermostat','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentTemperature": {
+                                    "description": "Topic used to notify mqttthing of 'current temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor','heaterCooler','temperatureSensor','thermostat','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getCurrentVerticalTiltAngle": {
+                                    "description": "Topic used to notify mqttthing of 'current vertical tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getHeatingThresholdTemperature": {
+                                    "description": "Topic used to notify mqttthing of 'heating threshold temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setHeatingThresholdTemperature": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'heating threshold temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "setHoldPosition": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'hold position'",
+                                    "condition": {
+                                        "functionBody": "return ['door','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getInUse": {
+                                    "description": "Topic used to notify mqttthing of 'in use' state",
+                                    "condition": {
+                                        "functionBody": "return ['outlet','irrigationSystem','valve'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getLeakDetected": {
+                                    "description": "Topic used to notify mqttthing of 'leak detected'",
+                                    "condition": {
+                                        "functionBody": "return ['leakSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getLockCurrentState": {
+                                    "description": "Topic used to notify mqttthing of 'lock current state'",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener','lockMechanism'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getLockTargetState": {
+                                    "description": "Topic used to notify mqttthing of 'lock target state'",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener','lockMechanism'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setLockTargetState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'lock target state'",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener','lockMechanism'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getMotionDetected": {
+                                    "description": "Topic used to notify mqttthing of 'motion detected' state",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','lockManagement','motionSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getMute": {
+                                    "description": "Topic used to notify mqttthing of 'mute'",
+                                    "condition": {
+                                        "functionBody": "return ['microphone','speaker','televisionSpeaker'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setMute": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'mute' state",
+                                    "condition": {
+                                        "functionBody": "return ['microphone','speaker','televisionSpeaker'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getName": {
+                                    "description": "Topic used to notify mqttthing of 'name' (optional, rarely-used)",
+                                    "type": "string"
+                                },
+                                "getNitrogenDioxideDensity": {
+                                    "description": "Topic used to notify mqttthing of 'nitrogen dioxide density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getObstructionDetected": {
+                                    "description": "Topic used to notify mqttthing of 'obstruction detected'",
+                                    "condition": {
+                                        "functionBody": "return ['door','garageDoorOpener','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getOccupancyDetected": {
+                                    "description": "Topic used to notify mqttthing of 'occupancy detected'",
+                                    "condition": {
+                                        "functionBody": "return ['occupancySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getOn": {
+                                    "description": "Topic used to notify mqttthing of on/off state",
+                                    "condition": {
+                                        "functionBody": "return ['fan','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-Colour','lightbulb-ColTemp','outlet','switch','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setOn": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control on/off state",
+                                    "condition": {
+                                        "functionBody": "return ['fan','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','outlet','switch','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getHue": {
+                                    "description": "Topic used to notify mqttthing of hue (range 0-360)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setHue": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control hue (range 0-360)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getSaturation": {
+                                    "description": "Topic used to notify mqttthing of saturation (range 0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setSaturation": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control saturation (range 0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getBrightness": {
+                                    "description": "Topic used to notify mqttthing of brightness (range 0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','lightbulb','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setBrightness": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control brightness (range 0-100)",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','lightbulb','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getColorTemperature": {
+                                    "description": "Topic used to notify mqttthing of colour temperature (range 140-500)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-ColTemp','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setColorTemperature": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control colour temperature (range 140-500)",
+                                    "condition": {
+                                        "functionBody": "return ['lightbulb','lightbulb-ColTemp','lightbulb-Colour'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getOzoneDensity": {
+                                    "description": "Topic used to notify mqttthing of 'ozone density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getPM10Density": {
+                                    "description": "Topic used to notify mqttthing of 'PM10 Density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getPM2_5Density": {
+                                    "description": "Topic used to notify mqttthing of 'PM2.5 Density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getPositionState": {
+                                    "description": "Topic used to notify mqttthing of 'position state'",
+                                    "condition": {
+                                        "functionBody": "return ['door','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRemainingDuration": {
+                                    "description": "Topic used to notify mqttthing of 'remaining duration'",
+                                    "condition": {
+                                        "functionBody": "return ['irrigationSystem','valve'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getRotationDirection": {
+                                    "description": "Topic used to notify mqttthing of 'rotation direction'",
+                                    "condition": {
+                                        "functionBody": "return ['fan','fanv2'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRotationDirection": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'rotation direction'",
+                                    "condition": {
+                                        "functionBody": "return ['fan','fanv2'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getRotationSpeed": {
+                                    "description": "Topic used to notify mqttthing of 'rotation speed'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fan','fanv2','heaterCooler','humidifierDehumidifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setRotationSpeed": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'rotation speed'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fan','fanv2','heaterCooler','humidifierDehumidifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getSmokeDetected": {
+                                    "description": "Topic used to notify mqttthing of 'smoke detected'",
+                                    "condition": {
+                                        "functionBody": "return ['smokeSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getStatusActive": {
+                                    "description": "Topic used to notify mqttthing of 'status active'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor', 'airQualitySensor','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getStatusFault": {
+                                    "description": "Topic used to notify mqttthing of 'status fault'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor', 'airQualitySensor','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','faucet','humiditySensor','irrigationSystem','leakSensor','lightSensor','motionSensor','occupancySensor','securitySystem','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getStatusLowBattery": {
+                                    "description": "Topic used to notify mqttthing of 'status low battery'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airPressureSensor','airQualitySensor','batteryService','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getStatusTampered": {
+                                    "description": "Topic used to notify mqttthing of 'status tampered'",
+                                    "condition": {
+                                        "functionBody": "return ['airPressureSensor','airQualitySensor','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','securitySystem','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getAltSensorState": {
+                                    "description": "Topic used to notify mqttthing of 'Alternate Sensor State'",
+                                    "condition": {
+                                        "functionBody": "return ['securitySystem'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getSulphurDioxideDensity": {
+                                    "description": "Topic used to notify mqttthing of 'sulphur dioxide density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getSwingMode": {
+                                    "description": "Topic used to notify mqttthing of 'swing mode'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fanv2','heaterCooler','humidifierDehumidifier','slat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setSwingMode": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'swing mode'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier','fanv2','heaterCooler','humidifierDehumidifier','slat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetDoorState": {
+                                    "description": "Topic used to notify mqttthing of 'target door state' (for external door control)",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetDoorState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target door state'",
+                                    "condition": {
+                                        "functionBody": "return ['garageDoorOpener'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetAirPurifierState": {
+                                    "description": "Topic used to notify mqttthing of 'target air purifier state'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetAirPurifierState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target air purifier state'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetFanState": {
+                                    "description": "Topic used to notify mqttthing of 'target fan state'",
+                                    "condition": {
+                                        "functionBody": "return ['fanv2'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetFanState": {
+                                    "type": "string",
+                                    "description": "Topic published to notify mqttthing of 'target fan state'",
+                                    "condition": {
+                                        "functionBody": "return ['fanv2'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetHeaterCoolerState": {
+                                    "description": "Topic used to notify mqttthing of 'target heater cooler state'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetHeaterCoolerState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target heater cooler state'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetHeatingCoolingState": {
+                                    "description": "Topic used to notify mqttthing of 'target heating cooling state'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetHeatingCoolingState": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target heating cooling state'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetHorizontalTiltAngle": {
+                                    "description": "Topic used to notify mqttthing of 'target horizontal tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetHorizontalTiltAngle": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target horizontal tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetPosition": {
+                                    "description": "Topic used to notify mqttthing of 'target position'",
+                                    "condition": {
+                                        "functionBody": "return ['door','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetPosition": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target position'",
+                                    "condition": {
+                                        "functionBody": "return ['door','window','windowCovering'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetRelativeHumidity": {
+                                    "description": "Topic used to notify mqttthing of 'target relative humidity'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetRelativeHumidity": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target relative humidity'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetTemperature": {
+                                    "description": "Topic used to notify mqttthing of 'target temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetTemperature": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target temperature'",
+                                    "condition": {
+                                        "functionBody": "return ['thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTargetVerticalTiltAngle": {
+                                    "description": "Topic used to notify mqttthing of 'target vertical tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTargetVerticalTiltAngle": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'target vertical tilt angle'",
+                                    "condition": {
+                                        "functionBody": "return ['windowCovering','cameraControl'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getTemperatureDisplayUnits": {
+                                    "description": "Topic used to notify mqttthing of 'temperature display units'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setTemperatureDisplayUnits": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'temperature display units'",
+                                    "condition": {
+                                        "functionBody": "return ['heaterCooler','thermostat'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getVOCDensity": {
+                                    "description": "Topic used to notify mqttthing of 'voc density'",
+                                    "condition": {
+                                        "functionBody": "return ['airQualitySensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getVolume": {
+                                    "description": "Topic used to notify mqttthing of 'volume'",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','microphone','speaker','televisionSpeaker'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setVolume": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'volume'",
+                                    "condition": {
+                                        "functionBody": "return ['doorbell','microphone','speaker','televisionSpeaker'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "setRemoteKey": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'remote key'",
+                                    "condition": {
+                                        "functionBody": "return ['television'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "getFilterChangeIndication": {
+                                    "description": "Topic used to notify mqttthing of 'filter change indication'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "getFilterLifeLevel": {
+                                    "description": "Topic used to notify mqttthing of 'filter life level'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    },
+                                    "type": "string"
+                                },
+                                "setResetFilterIndication": {
+                                    "type": "string",
+                                    "description": "Topic published by mqttthing to control 'reset filter indication'",
+                                    "condition": {
+                                        "functionBody": "return ['airPurifier'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                }
+                            }
+                        },
+                        "startPub": {
+                            "type": "array",
+                            "title": "Topic",
+                            "items": {
+                                "title": "Publish",
+                                "type": "object",
+                                "description": "publish",
+                                "properties": {
+                                    "topic": {
+                                        "type": "string",
+                                        "title": "Topic",
+                                        "description": "MQTT Topic"
+                                    },
+                                    "message": {
+                                        "type": "string",
+                                        "title": "What to post",
+                                        "description": "Message"
+                                    }
+                                }
+                            }
+                        },
+                        "onlineValue": {
+                            "type": "string",
+                            "title": "Online Value",
+                            "description": "Value representing that an accessory is online (as received through 'getOnline') if different to 'onValue'",
+                            "default": "",
+                            "examples": [
+                                "Online"
+                            ],
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].topics && model.devices[arrayIndices[0]].topics.getOnline;"
+                            }
+                        },
+                        "offlineValue": {
+                            "type": "string",
+                            "title": "Offline Value",
+                            "description": "Value representing that an accessory is offline (as received through 'getOnline') if different to 'offValue'",
+                            "default": "",
+                            "examples": [
+                                "Offline"
+                            ],
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].topics && model.devices[arrayIndices[0]].topics.getOnline;"
+                            }
+                        },
+                        "chargingStateValues": {
+                            "type": "array",
+                            "minContains": 1,
+                            "title": "Charging State Values",
+                            "description": "An explanation about the purpose of this instance.",
+                            "items": {
+                                "type": "string",
+                                "title": "Items",
+                                "description": "An explanation about the purpose of this instance.",
+                                "placeholder": "NotCharging, Charging, or NotChargeable"
+                            },
+                            "condition": {
+                                "functionBody": "return ['airPressureSensor','airPressureSensor','airQualitySensor','batteryService','carbonDioxideSensor','carbonMonoxideSensor','contactSensor','humiditySensor','leakSensor','lightSensor','motionSensor','occupancySensor','smokeSensor','temperatureSensor','valve','weatherStation'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "confirmationPeriodms": {
+                            "type": "integer",
+                            "title": "Confirmation Period (ms)",
+                            "description": "In order to monitor accessory responsiveness automatically, enter the time (in milliseconds) to wait after publishing a 'set' topic to receive a confirmatary 'get' topic update. The accessory must echo messages it receives through the 'setOn' subject to the 'getOn' subject, otherwise homebridge-mqttthing will mark it as unresponsive and republish on the 'setOn' subject.",
+                            "placeholder": 1000
+                        },
+                        "retryLimit": {
+                            "type": "integer",
+                            "title": "Confirmation Retry Limit",
+                            "description": "When using confirmation period, configure the number of publishing retries attempted by homebrige-mqttthing when no confirmatory 'get' topic update is received.",
+                            "placeholder": 3
+                        },
+                        "confirmationIndicateOffline": {
+                            "type": "boolean",
+                            "title": "Confirmation Indicate Offline",
+                            "description": "Indicate offline ('No Response') when confirmation message not received"
+                        },
+                        "integerValue": {
+                            "type": "boolean",
+                            "title": "Use integer values (1 and 0) instead of 'true' and 'false'",
+                            "description": "Use integer values 1 and 0 to represent on and off for Boolean values, instead of the default 'true' and 'false'. Alternatively specific values may be specified using 'onValue' and 'offValue'.",
+                            "condition": {
+                                "functionBody": "return ['airPurifier','contactSensor','fan','fanv2','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','lightSensor','motionSensor','occupancySensor','outlet','smokeSensor','switch','television','valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "onValue": {
+                            "type": "string",
+                            "description": "Value to use to represent an 'on' or 'triggered' state (optional). Takes precedence over 'integerValue'.",
+                            "condition": {
+                                "functionBody": "return ['airPurifier','contactSensor','fan','fanv2','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','lightSensor','motionSensor','occupancySensor','outlet','smokeSensor','switch','television','valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "offValue": {
+                            "type": "string",
+                            "description": "Value to use to represent an 'off' or 'not triggered' state (optional). Takes precedence over 'integerValue'.",
+                            "condition": {
+                                "functionBody": "return ['airPurifier','contactSensor','fan','fanv2','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','lightSensor','motionSensor','occupancySensor','outlet','smokeSensor','switch','television','valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "otherValueOff": {
+                            "type": "boolean",
+                            "description": "When 'onValue' and 'offValue' are configured, also treat any unrecognized received values as 'off'",
+                            "condition": {
+                                "functionBody": "return ['airPurifier','contactSensor','fan','fanv2','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','lightSensor','motionSensor','occupancySensor','outlet','smokeSensor','switch','television','valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "history": {
+                            "type": "boolean",
+                            "title": "Enable History service for Eve App (optional)",
+                            "condition": {
+                                "functionBody": "return ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "historyOptions": {
+                            "type": "object",
+                            "title": "History Options",
+                            "properties": {
+                                "size": {
+                                    "type": "integer",
+                                    "title": "History Size",
+                                    "description": "Maximum size of stored data points (default: 4032)",
+                                    "condition": {
+                                        "functionBody": "return model.devices[arrayIndices[0]].history && ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "noAutoTimer": {
+                                    "type": "boolean",
+                                    "title": "History No Auto-timer",
+                                    "description": "Disable averaging (and repeating) 10min timer",
+                                    "condition": {
+                                        "functionBody": "return model.devices[arrayIndices[0]].history && ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "noAutoRepeat": {
+                                    "type": "boolean",
+                                    "title": "History No Auto-repeat",
+                                    "description": "Disable repetition of last value if no data was received in last 10min interval",
+                                    "condition": {
+                                        "functionBody": "return model.devices[arrayIndices[0]].history && ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "mergeInterval": {
+                                    "type": "integer",
+                                    "title": "History Merge Interval (minutes)",
+                                    "description": "Set merge interval (in minutes) for events, which are very close in time (not in combination with autoTimer/autoRepeat)",
+                                    "condition": {
+                                        "functionBody": "return model.devices[arrayIndices[0]].history && ['motionSensor'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                },
+                                "persistencePath": {
+                                    "type": "string",
+                                    "title": "History Persistence Path",
+                                    "description": "Full path of directory in which to store history data (defaults to homebridge user storage path)",
+                                    "condition": {
+                                        "functionBody": "return model.devices[arrayIndices[0]].history && ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                                    }
+                                }
+                            },
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].history && ['airPressureSensor','contactSensor','humiditySensor','motionSensor','outlet','temperatureSensor','weatherStation','switch'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "airQualityValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"airQualitySensor\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "carbonDioxideDetectedValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"carbonDioxideSensor\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "resetStateAfterms": {
+                            "type": "integer",
+                            "title": "Reset After",
+                            "description": "Milliseconds after which to reset state automatically (optional)",
+                            "condition": {
+                                "functionBody": "return ['contactSensor','leakSensor','smokeSensor','switch'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "switchValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"doorbell\",\"statelessProgrammableSwitch\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "restrictSwitchValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"doorbell\",\"statelessProgrammableSwitch\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "turnOffAfterms": {
+                            "type": "integer",
+                            "title": "Turn Off After",
+                            "description": "Milliseconds after which to turn off automatically (optional)",
+                            "condition": {
+                                "functionBody": "return ['fan','lightbulb','lightbulb-OnOff','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW','lightbulb-HSV','lightbulb-Dimmable','lightbulb-Colour','lightbulb-ColTemp','motionSensor','outlet','switch','valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "doorCurrentValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"garageDoorOpener\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "doorTargetValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"garageDoorOpener\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "lockValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"garageDoorOpener\",\"lockMechanism\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "currentFanValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"fanv2\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "targetFanValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"fanv2\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "currentHeaterCoolerValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"heaterCooler\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "targetHeaterCoolerValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"heaterCooler\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "currentAirPurifierValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"airPurifier\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "targetAirPurifierValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"airPurifier\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "lockPhysicalControlsValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"fanv2\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "swingModeValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"fanv2\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "temperatureDisplayUnitsValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"thermostat\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "heatingCoolingStateValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"thermostat\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "minTemperature": {
+                            "type": "number",
+                            "title": "Minimum Temperature",
+                            "condition": {
+                                "functionBody": "return ['heaterCooler','thermostat','temperatureSensor'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "maxTemperature": {
+                            "type": "number",
+                            "title": "Maximum Temperature",
+                            "condition": {
+                                "functionBody": "return ['heaterCooler','thermostat','temperatureSensor'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "restrictHeaterCoolerState": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"heaterCooler\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "restrictHeatingCoolingState": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"thermostat\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "hex": {
+                            "type": "boolean",
+                            "title": "Use Hexadecimal",
+                            "description": "Format combined RGB/RGBW/RGBWW in hexadecimal (e.g. 'FFA000') instead of as comma-separated decimals (e.g. '255,160,0').",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "hexPrefix": {
+                            "type": "string",
+                            "description": "Format combined RGB/RGBW/RGBWW in hexadecimal with specified prefix (typically '#') instead of as comma-separated decimals.",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGB','lightbulb-RGBW','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "warmWhite": {
+                            "type": "string",
+                            "title": "Warm White Colour",
+                            "description": "In RGBWW mode, RGB value of warm white in format red,green,blue (optional)",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "coldWhite": {
+                            "type": "string",
+                            "title": "Cold White Colour",
+                            "description": "In RGBWW mode, RGB value of cold white in format red,green,blue (optional)",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "noWhiteMix": {
+                            "type": "boolean",
+                            "title": "Do not extract white components from colours",
+                            "description": "In RGBWW mode, by default (noWhiteMix: false) white components are extracted from colours and both white and colour channels can be active together. Set noWhiteMix to true to disable extraction of white components from colours - i.e. powering only RGB channels or WW/CW channels.",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "switchWhites": {
+                            "type": "boolean",
+                            "title": "Switch warm white/cold white",
+                            "description": "RGBWW WW is warm_white,cold_white by default. Set switchWhites to true to use cold_white,warm_white instead.",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-RGBWW'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "minColorTemperature": {
+                            "type": "integer",
+                            "title": "Minimum colour temperature value",
+                            "description": "When using colour temperature directly through the setColorTemperature topic, modify the minimum colour temperature value from its defaul to 140.",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-ColTemp'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "maxColorTemperature": {
+                            "type": "integer",
+                            "title": "Maximum colour temperature value",
+                            "description": "When using colour temperature directly through the setColorTemperature topic, modify the maximum colour temperature value from its defaul to 500.",
+                            "condition": {
+                                "functionBody": "return ['lightbulb','lightbulb-ColTemp'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "minPosition": {
+                            "type": "integer",
+                            "title": "Minimum position value",
+                            "description": "Minimum position value for target position and current position",
+                            "condition": {
+                                "functionBody": "return ['windowCovering','window','door'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "maxPosition": {
+                            "type": "integer",
+                            "title": "Maximum position value",
+                            "description": "Maximum position value for target position and current position",
+                            "condition": {
+                                "functionBody": "return ['windowCovering','window','door'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "targetStateValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"securitySystem\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "currentStateValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"securitySystem\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "restrictTargetState": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"securitySystem\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "inputs": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "condition": {
+                                "functionBody": "return ['television'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "durationTimer": {
+                            "type": "boolean",
+                            "title": "Enable duration timer (optional, recommended)",
+                            "condition": {
+                                "functionBody": "return ['valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "minDuration": {
+                            "type": "integer",
+                            "title": "Minimum duration (in seconds)",
+                            "condition": {
+                                "functionBody": "return ['valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "maxDuration": {
+                            "type": "integer",
+                            "title": "Maximum duration (in seconds)",
+                            "condition": {
+                                "functionBody": "return ['valve'].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "positionStateValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"windowCovering\",\"window\",\"door\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "doorValues": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "condition": {
+                                "functionBody": "return [\"garageDoorOpener\"].includes(model.devices[arrayIndices[0]].type);"
+                            }
+                        },
+                        "manufacturer": {
+                            "type": "string",
+                            "title": "Manufacturer",
+                            "description": "Defaults to mqttthing"
+                        },
+                        "model": {
+                            "type": "string",
+                            "title": "Model",
+                            "description": "Defaults to accessory type"
+                        },
+                        "serialNumber": {
+                            "type": "string",
+                            "title": "Serial Number",
+                            "description": "defaults to hostname and accessory name joined by a dash"
+                        },
+                        "firmwareRevision": {
+                            "type": "string",
+                            "title": "Firmware Revision",
+                            "description": "defaults to mqttthing version"
+                        },
+                        "id": {
+                            "type": "string",
+                            "title": "Stable Device ID",
+                            "description": "Optional permanent identifier. If omitted, the existing device name is used to preserve its former MQTT-Thing identity."
+                        }
+                    }
+                },
+                "default": []
+            }
+        }
+    },
+    "layout": [
+        "name",
+        {
+            "type": "fieldset",
+            "title": "MQTT-Thing+ Devices",
+            "items": [
+                {
+                    "key": "devices",
+                    "type": "array",
+                    "items": [
+                        "devices[].type",
+                        {
+                            "type": "fieldset",
+                            "expandable": true,
+                            "title": "MQTT Settings",
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].type && model.devices[arrayIndices[0]].type !== 'null';"
+                            },
+                            "items": [
+                                "devices[].url",
+                                "devices[].username",
+                                "devices[].password",
+                                "devices[].logMqtt",
+                                "devices[].mqttOptions.keepalive",
+                                "devices[].mqttPubOptions.retain",
+                                "devices[].codec",
+                                "devices[].debounceRecvms",
+                                "devices[].optimizePublishing",
+                                "devices[].confirmationPeriodms",
+                                "devices[].retryLimit",
+                                "devices[].confirmationIndicateOffline"
+                            ],
+                            "key": "devices[]"
+                        },
+                        {
+                            "type": "fieldset",
+                            "expandable": true,
+                            "title": "MQTT Topics",
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].type && model.devices[arrayIndices[0]].type !== 'null';"
+                            },
+                            "items": [
+                                "devices[].topics.setOn",
+                                "devices[].topics.getOn",
+                                "devices[].topics.setHue",
+                                "devices[].topics.getHue",
+                                "devices[].topics.setSaturation",
+                                "devices[].topics.getSaturation",
+                                "devices[].topics.setBrightness",
+                                "devices[].topics.getBrightness",
+                                "devices[].topics.setColorTemperature",
+                                "devices[].topics.getColorTemperature",
+                                "devices[].topics.getAirPressure",
+                                "devices[].topics.getSwitch",
+                                "devices[].topics.getActive",
+                                "devices[].topics.setActive",
+                                "devices[].topics.getAirQuality",
+                                "devices[].topics.getAirQualityPPM",
+                                "devices[].topics.getRotationMode",
+                                "devices[].topics.setRotationMode",
+                                "devices[].topics.getCarbonDioxideDetected",
+                                "devices[].topics.getCarbonDioxideLevel",
+                                "devices[].topics.getCarbonDioxidePeakLevel",
+                                "devices[].topics.getCarbonMonoxideDetected",
+                                "devices[].topics.getCarbonMonoxideLevel",
+                                "devices[].topics.getCarbonMonoxidePeakLevel",
+                                "devices[].topics.getContactSensorState",
+                                "devices[].topics.getCoolingThresholdTemperature",
+                                "devices[].topics.setCoolingThresholdTemperature",
+                                "devices[].topics.getCurrentAmbientLightLevel",
+                                "devices[].topics.setTargetDoorState",
+                                "devices[].topics.getTargetDoorState",
+                                "devices[].topics.getCurrentDoorState",
+                                "devices[].topics.getDoorMoving",
+                                "devices[].topics.getCurrentAirPurifierState",
+                                "devices[].topics.getCurrentFanState",
+                                "devices[].topics.getCurrentHeaterCoolerState",
+                                "devices[].topics.getCurrentHeatingCoolingState",
+                                "devices[].topics.getCurrentHorizontalTiltAngle",
+                                "devices[].topics.getCurrentPosition",
+                                "devices[].topics.getCurrentRelativeHumidity",
+                                "devices[].topics.getCurrentTemperature",
+                                "devices[].topics.getCurrentVerticalTiltAngle",
+                                "devices[].topics.getHeatingThresholdTemperature",
+                                "devices[].topics.setHeatingThresholdTemperature",
+                                "devices[].topics.setHoldPosition",
+                                "devices[].topics.getInUse",
+                                "devices[].topics.getLeakDetected",
+                                "devices[].topics.setLockTargetState",
+                                "devices[].topics.getLockTargetState",
+                                "devices[].topics.getLockCurrentState",
+                                "devices[].topics.getMotionDetected",
+                                "devices[].topics.getMute",
+                                "devices[].topics.setMute",
+                                "devices[].topics.getNitrogenDioxideDensity",
+                                "devices[].topics.getObstructionDetected",
+                                "devices[].topics.getOccupancyDetected",
+                                "devices[].topics.getOzoneDensity",
+                                "devices[].topics.getPM10Density",
+                                "devices[].topics.getPM2_5Density",
+                                "devices[].topics.getPositionState",
+                                "devices[].topics.setDuration",
+                                "devices[].topics.getDuration",
+                                "devices[].topics.getRemainingDuration",
+                                "devices[].topics.setRotationDirection",
+                                "devices[].topics.getRotationDirection",
+                                "devices[].topics.setRotationSpeed",
+                                "devices[].topics.getRotationSpeed",
+                                "devices[].topics.getSmokeDetected",
+                                "devices[].topics.getSulphurDioxideDensity",
+                                "devices[].topics.setSwingMode",
+                                "devices[].topics.getSwingMode",
+                                "devices[].topics.setTargetAirPurifierState",
+                                "devices[].topics.getTargetAirPurifierState",
+                                "devices[].topics.getTargetFanState",
+                                "devices[].topics.setTargetFanState",
+                                "devices[].topics.setTargetHeaterCoolerState",
+                                "devices[].topics.getTargetHeaterCoolerState",
+                                "devices[].topics.setTargetHeatingCoolingState",
+                                "devices[].topics.getTargetHeatingCoolingState",
+                                "devices[].topics.setTargetHorizontalTiltAngle",
+                                "devices[].topics.getTargetHorizontalTiltAngle",
+                                "devices[].topics.setTargetPosition",
+                                "devices[].topics.getTargetPosition",
+                                "devices[].topics.setTargetRelativeHumidity",
+                                "devices[].topics.getTargetRelativeHumidity",
+                                "devices[].topics.setTargetTemperature",
+                                "devices[].topics.getTargetTemperature",
+                                "devices[].topics.setTargetVerticalTiltAngle",
+                                "devices[].topics.getTargetVerticalTiltAngle",
+                                "devices[].topics.setTemperatureDisplayUnits",
+                                "devices[].topics.getTemperatureDisplayUnits",
+                                "devices[].topics.getVOCDensity",
+                                "devices[].topics.setVolume",
+                                "devices[].topics.getVolume",
+                                "devices[].topics.setActiveInput",
+                                "devices[].topics.getActiveInput",
+                                "devices[].topics.setRemoteKey",
+                                "devices[].topics.getWatts",
+                                "devices[].topics.getVolts",
+                                "devices[].topics.getAmperes",
+                                "devices[].topics.getTotalConsumption",
+                                "devices[].topics.setTargetState",
+                                "devices[].topics.getTargetState",
+                                "devices[].topics.getCurrentState",
+                                "devices[].topics.getWeatherCondition",
+                                "devices[].topics.getRain1h",
+                                "devices[].topics.getRain24h",
+                                "devices[].topics.getUVIndex",
+                                "devices[].topics.getVisibility",
+                                "devices[].topics.getWindDirection",
+                                "devices[].topics.getWindSpeed",
+                                "devices[].topics.getmaxWind",
+                                "devices[].topics.getDewPoint",
+                                "devices[].topics.setHSV",
+                                "devices[].topics.getHSV",
+                                "devices[].topics.setRGB",
+                                "devices[].topics.getRGB",
+                                "devices[].topics.setRGBW",
+                                "devices[].topics.getRGBW",
+                                "devices[].topics.setRGBWW",
+                                "devices[].topics.getRGBWW",
+                                "devices[].topics.setWhite",
+                                "devices[].topics.getWhite",
+                                "devices[].topics.getStatusActive",
+                                "devices[].topics.getStatusFault",
+                                "devices[].topics.getBatteryLevel",
+                                "devices[].topics.getStatusLowBattery",
+                                "devices[].topics.getChargingState",
+                                "devices[].topics.getStatusTampered",
+                                "devices[].topics.getAltSensorState",
+                                "devices[].topics.getOnline",
+                                "devices[].topics.getFilterChangeIndication",
+                                "devices[].topics.getFilterLifeLevel",
+                                "devices[].topics.setResetFilterIndication",
+                                "devices[].topics.getName",
+                                {
+                                    "type": "help",
+                                    "helpvalue": "<strong>MQTT topics to publish on start-up</strong>"
+                                },
+                                {
+                                    "key": "devices[].startPub",
+                                    "type": "array",
+                                    "title": "Topic",
+                                    "expandable": false,
+                                    "notitle": true,
+                                    "items": [
+                                        {
+                                            "type": "div",
+                                            "displayFlex": true,
+                                            "flex-direction": "row",
+                                            "items": [
+                                                {
+                                                    "key": "devices[].startPub[].topic",
+                                                    "flex": "1 1 50px",
+                                                    "notitle": true,
+                                                    "placeholder": "Topic"
+                                                },
+                                                {
+                                                    "key": "devices[].startPub[].message",
+                                                    "flex": "1 1 50px",
+                                                    "notitle": true,
+                                                    "placeholder": "What to post"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "devices[].onlineValue",
+                                "devices[].offlineValue"
+                            ],
+                            "key": "devices[]"
+                        },
+                        {
+                            "type": "fieldset",
+                            "expandable": true,
+                            "title": "Device-Specific Settings",
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].type && model.devices[arrayIndices[0]].type !== 'null';"
+                            },
+                            "items": [
+                                "devices[].integerValue",
+                                "devices[].onValue",
+                                "devices[].offValue",
+                                "devices[].otherValueOff",
+                                "devices[].chargingStateValues",
+                                "devices[].airQualityValues",
+                                "devices[].carbonDioxideDetectedValues",
+                                "devices[].switchValues",
+                                "devices[].restrictSwitchValues",
+                                "devices[].doorCurrentValues",
+                                "devices[].doorTargetValues",
+                                "devices[].doorValues",
+                                "devices[].lockValues",
+                                "devices[].currentFanValues",
+                                "devices[].targetFanValues",
+                                "devices[].currentHeaterCoolerValues",
+                                "devices[].targetHeaterCoolerValues",
+                                "devices[].currentAirPurifierValues",
+                                "devices[].targetAirPurifierValues",
+                                "devices[].lockPhysicalControlsValues",
+                                "devices[].swingModeValues",
+                                "devices[].temperatureDisplayUnitsValues",
+                                "devices[].heatingCoolingStateValues",
+                                "devices[].restrictHeaterCoolerState",
+                                "devices[].restrictHeatingCoolingState",
+                                "devices[].targetStateValues",
+                                "devices[].currentStateValues",
+                                "devices[].restrictTargetState",
+                                "devices[].positionStateValues",
+                                "devices[].resetStateAfterms",
+                                "devices[].turnOffAfterms",
+                                "devices[].history",
+                                "devices[].historyOptions.size",
+                                "devices[].historyOptions.noAutoTimer",
+                                "devices[].historyOptions.noAutoRepeat",
+                                "devices[].historyOptions.mergeInterval",
+                                "devices[].historyOptions.persistencePath",
+                                "devices[].minTemperature",
+                                "devices[].maxTemperature",
+                                "devices[].hex",
+                                "devices[].hexPrefix",
+                                "devices[].warmWhite",
+                                "devices[].coldWhite",
+                                "devices[].noWhiteMix",
+                                "devices[].switchWhites",
+                                "devices[].minColorTemperature",
+                                "devices[].maxColorTemperature",
+                                "devices[].minPosition",
+                                "devices[].maxPosition",
+                                "devices[].durationTimer",
+                                "devices[].minDuration",
+                                "devices[].maxDuration",
+                                "devices[].inputs"
+                            ],
+                            "key": "devices[]"
+                        },
+                        {
+                            "type": "fieldset",
+                            "expandable": "true",
+                            "title": "Device Information",
+                            "condition": {
+                                "functionBody": "return model.devices[arrayIndices[0]].type && model.devices[arrayIndices[0]].type !== 'null';"
+                            },
+                            "items": [
+                                "devices[].name",
+                                "devices[].manufacturer",
+                                "devices[].model",
+                                "devices[].serialNumber",
+                                "devices[].firmwareRevision",
+                                "devices[].id"
+                            ],
+                            "key": "devices[]"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "customUi": true,
+    "singular": true
+}
