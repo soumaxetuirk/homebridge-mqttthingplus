@@ -16,7 +16,7 @@ MQTT-Thing allows a wide range of Homekit accessory types to be integrated using
 
 ## Migration from MQTT-Thing
 
-MQTT-Thing+ targets Homebridge 2.x and runs as the `mqttthingplus` platform. Move each existing MQTT-Thing object from the top-level `accessories` array into the platform's `devices` array. Keep its `name`, `type`, MQTT topics, codec, history, and other settings as they are; remove the old per-device `accessory` field. The old accessory list is not loaded by this platform.
+MQTT-Thing+ targets Homebridge 2.x and runs as the `mqttthingplus` platform. Move each existing MQTT-Thing object from the top-level `accessories` array into the platform's `devices` array. Keep its `name`, `type`, MQTT topics, codec, history, and other settings as they are. You can remove the old per-device `accessory` field for a tidy config; if it remains set to `"mqttthing"`, MQTT-Thing+ ignores it. The old top-level accessory list is not loaded by this platform.
 
 ```json
 {

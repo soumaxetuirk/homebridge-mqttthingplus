@@ -12,7 +12,7 @@
             "devices": {
                 "type": "array",
                 "title": "Devices",
-                "description": "Move existing mqttthing accessory entries into this list. Their settings remain unchanged.",
+                "description": "Move existing mqttthing accessory entries into this list. Their settings remain unchanged; the old accessory field may be left in place and is ignored.",
                 "items": {
                     "type": "object",
                     "properties": {

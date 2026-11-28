@@ -9,8 +9,9 @@
 
 MQTT-Thing+ runs as the Homebridge 2 platform `mqttthingplus`. Move each old
 top-level `accessories` entry into the `devices` array of one platform entry.
-Keep each device's original `name`, `type`, topics, and other options; remove
-its old `accessory: "mqttthing"` marker. The platform name belongs on the
+Keep each device's original `name`, `type`, topics, and other options. You may
+remove its old `accessory: "mqttthing"` marker for a tidy config; MQTT-Thing+
+ignores that field if it is left in place. The platform name belongs on the
 containing object:
 
 ```json
