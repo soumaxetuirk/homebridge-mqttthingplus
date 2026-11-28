@@ -1,4 +1,5 @@
-node_modules/*
+/node_modules/
+/upstream/
 npm-debug.log
 test/*_persist.json
 test/accessories/cachedAccessories

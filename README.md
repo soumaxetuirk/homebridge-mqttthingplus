@@ -1,22 +1,21 @@
-[![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/MTpeMC)
 
-# Homebridge MQTT-Thing+
-Homebridge MQTT-Thing+ is a Homebridge 2.x platform plugin for exposing the accessory types supported by the original MQTT-Thing plugin over MQTT.
 
-The original implementation is preserved in [`upstream/`](upstream/). This project reuses its accessory and codec behavior while moving device registration to Homebridge's cached dynamic-platform API.
+# Homebridge MQTT-ThingPlus
+Homebridge MQTT-ThingPlus is a ported plugin [MQTT-Thing plugin](https://github.com/arachnetech/homebridge-mqttthing) for Homebridge allowing the integration of many different accessory types using MQTT.
 
+Special thanks to [arachnetech](https://github.com/arachnetech) for all the hard works , I merely tried to port it.
+
+This project reuses its accessory and codec behavior so most of the configuration and working remains the same as MQTT-Thing plugin.
+Also matter support is added initially and will be improved over the time.
    * [Installation](#installation)
    * [Configuration](#configuration)
    * [Supported Accessories](#supported-accessories)
    * [Release notes](docs/ReleaseNotes.md)
 
-## Alternatives
-
-MQTT-Thing allows a wide range of Homekit accessory types to be integrated using MQTT, and has some quite flexible configuration options which are very helpful in many scenarios. However, if you want quick and simple integration with Zigbee devices exposed through Zigbee2MQTT you should also consider the [z2m plugin](https://z2m.dev/).
 
 ## Migration from MQTT-Thing
 
-MQTT-Thing+ targets Homebridge 2.x and runs as the `mqttthingplus` platform. Move each existing MQTT-Thing object from the top-level `accessories` array into the platform's `devices` array. Keep its `name`, `type`, MQTT topics, codec, history, and other settings as they are. You can remove the old per-device `accessory` field for a tidy config; if it remains set to `"mqttthing"`, MQTT-Thing+ ignores it. The old top-level accessory list is not loaded by this platform.
+MQTT-ThingPlus supports Homebridge 2 and runs as the `mqttthingplus` platform. Move each existing MQTT-Thing object from the top-level `accessories` array into the platform's `devices` array. Keep its `name`, `type`, MQTT topics, codec, history, and other settings as they are. You can remove the old per-device `accessory` field for a tidy config; if it remains, MQTT-ThingPlus ignores it. 
 
 ```json
 {
@@ -57,7 +56,7 @@ Configure the plugin in your homebridge `config.json` file. Most configuration s
 
 ### Matter
 
-When Matter is enabled for the Homebridge bridge, MQTT-Thing+ also registers supported devices with Matter. No per-device Matter setting is needed. Current Matter mappings cover on/off and dimmable lights, switches, outlets, humidity and temperature sensors, motion sensors, contact sensors, and leak sensors. Other device types continue to be available in HomeKit and are skipped for Matter until a matching mapping is added. Matter support must be enabled in the Homebridge bridge settings; Matter and HomeKit are separate pairings.
+When Matter is enabled for the Homebridge bridge, MQTT-ThingPlus also registers supported devices with Matter. No per-device Matter setting is needed. Current Matter mappings cover on/off and dimmable lights, switches, outlets, humidity and temperature sensors, motion sensors, contact sensors, and leak sensors. Other device types continue to be available in HomeKit and are skipped for Matter until a matching mapping is added. Matter support must be enabled in the Homebridge bridge settings; Matter and HomeKit are separate pairings.
 
 MQTT topics used fall into two categories:
 
@@ -68,7 +67,7 @@ For further details, see [docs/Configuration.md](docs/Configuration.md) and [doc
 
 ## Supported Accessories
 
-The following Homekit accessory types are supported by MQTT-Thing:
+The following Homekit accessory types are supported by MQTT-ThingPlus:
 
    * [Air Pressure Sensor](docs/Accessories.md#air-pressure-sensor)
    * [Air Purifier](docs/Accessories.md#air-purifier)
@@ -104,6 +103,4 @@ The following Homekit accessory types are supported by MQTT-Thing:
    * [Window](docs/Accessories.md#window)
    * [Window Covering (Blinds)](docs/Accessories.md#window-covering)
    
-## Tested Configurations
 
-Tested and working configurations for devices are available on the [Wiki](https://github.com/arachnetech/homebridge-mqttthing/wiki/Tested-Configurations).  Please add your working configurations for others.

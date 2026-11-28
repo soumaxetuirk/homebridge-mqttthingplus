@@ -15,6 +15,10 @@
                 "description": "Move existing mqttthing accessory entries into this list. Their settings remain unchanged.",
                 "items": {
                     "type": "object",
+                    "required": [
+                        "type",
+                        "name"
+                    ],
                     "properties": {
                         "type": {
                             "type": "string",
@@ -274,13 +278,11 @@
                                         "windowCovering"
                                     ]
                                 }
-                            ],
-                            "required": true
+                            ]
                         },
                         "name": {
                             "type": "string",
                             "minLength": 1,
-                            "required": true,
                             "title": "Name",
                             "description": "Name of accessory, as displayed in HomeKit."
                         },
@@ -292,13 +294,11 @@
                         },
                         "username": {
                             "type": "string",
-                            "required": false,
                             "title": "Username",
                             "description": "Username for MQTT server (optional)"
                         },
                         "password": {
                             "type": "string",
-                            "required": false,
                             "title": "Password",
                             "description": "Password for MQTT server (optional)"
                         },
