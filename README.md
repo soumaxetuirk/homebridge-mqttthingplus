@@ -1,5 +1,6 @@
-[![npm](https://badgen.net/npm/v/homebridge-mqttthingplus/latest)](https://www.npmjs.com/package/homebridge-mqttthingplus)
-[![npm](https://badgen.net/npm/dt/homebridge-mqttthingplus)](https://www.npmjs.com/package/homebridge-mqttthingplus)
+[![npm version](https://badgen.net/npm/v/homebridge-mqttthingplus/latest)](https://www.npmjs.com/package/homebridge-mqttthingplus)
+[![npm weekly downloads](https://badgen.net/npm/dw/homebridge-mqttthingplus)](https://www.npmjs.com/package/homebridge-mqttthingplus)
+[![npm total downloads](https://badgen.net/npm/dt/homebridge-mqttthingplus)](https://www.npmjs.com/package/homebridge-mqttthingplus)
 
 # Homebridge MQTT-ThingPlus
 Homebridge MQTT-ThingPlus is a ported plugin [MQTT-Thing plugin](https://github.com/arachnetech/homebridge-mqttthing) for Homebridge allowing the integration of many different accessory types using MQTT.
