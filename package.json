@@ -1,6 +1,6 @@
 {
   "name": "homebridge-mqttthingplus",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Ported MQTT-Thing plugin for Homebridge 2 which was a beloved plugin for Homebridge allowing the integration of many different accessory types using MQTT.",
   "homepage": "https://github.com/soumaxetuirk/homebridge-mqttthingplus",
   "bugs": {
