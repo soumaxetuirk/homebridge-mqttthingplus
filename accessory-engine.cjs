@@ -8,7 +8,6 @@
 
 var os = require( "os" );
 var packagedef = require( './package.json' );
-var homebridgeLib = require( 'homebridge-lib' );
 const { EveHomeKitTypes } = require( 'homebridge-lib/EveHomeKitTypes' );
 var fakegatoHistory = require( 'fakegato-history' );
 var fs = require( "fs" );
@@ -766,29 +765,6 @@ function makeThing( log, accessoryConfig, api, targetAccessory ) {
                     }
                 }
             }
-
-            /*function calcWhiteFactor1( rgbin, white ) {
-                // scale rgb value to full brightness as comparing colours
-                let compmax = Math.max( rgbin.r, rgbin.g, rgbin.b );
-                if( compmax < 1 ) {
-                    return 0;
-                }
-                let rgbsc = 255 / compmax;
-                let rgb = {r: rgbin.r * rgbsc, g: rgbin.g * rgbsc, b: rgbin.b * rgbsc};
-                // calculate factors
-                var rf = 1, gf = 1, bf = 1;
-                if( white.r < 255 ) {
-                    rf = ( 255 - rgb.r ) / ( 255 - white.r ) / rgbsc;
-                }
-                if( white.g < 255 ) {
-                    gf = ( 255 - rgb.g ) / ( 255 - white.g ) / rgbsc;
-                }
-                if( white.b < 255 ) {
-                    bf = ( 255 - rgb.b ) / ( 255 - white.b ) / rgbsc;
-                }
-        
-                return Math.min( Math.max( 0, Math.min( rf, gf, bf ) ), 1 );
-            }*/
 
             function calcWhiteFactor2( rgbin, white ) {
                 // scale rgb value to full brightness as comparing colours
@@ -2259,16 +2235,6 @@ function makeThing( log, accessoryConfig, api, targetAccessory ) {
                 floatCharacteristic( service, 'airQualityPPM', Eve.Characteristics.AirParticulateDensity, null, config.topics.getAirQualityPPM );
             }
 
-            // Eve.Characteristics.EveTemperatureDisplayUnits (Eve Room 2 only)
-            // Defined with airQualitySensor support for room2 by D4rk (used if config.history && config.room2) but gives warning so removing for now and calling original characteristic_TemperatureDisplayUnits instead...
-            // > This plugin generated a warning from the characteristic 'Temperature Display Units': characteristic value expected valid finite number and received "NaN" (number). See https://git.io/JtMGR for more info.
-            // TODO: confirm with D4rk
-            /*
-            function characteristic_EveTemperatureDisplayUnits( service ) {
-                stringCharacteristic( service, 'eveTemperatureDisplayUnits', Characteristic.TemperatureDisplayUnits, null, null, 'Celsius' )
-            }
-            */
-
             // History for Air Quality (Eve-only)
             function history_AirQualityPPM( historySvc ) {
                 if( config.topics.getAirQualityPPM ) {
@@ -3362,11 +3328,11 @@ function makeThing( log, accessoryConfig, api, targetAccessory ) {
                 service = createOrReuseService( Service.CarbonMonoxideSensor, name, subtype);
                 characteristic_CarbonMonoxideDetected(service);
                 addSensorOptionalCharacteristics(service);
-                if (config.topics.getcarbonMonoxideLevel) {
-                    characteristic_carbonMonoxideLevel(service);
+                if (config.topics.getCarbonMonoxideLevel) {
+                    characteristic_CarbonMonoxideLevel(service);
                 }
-                if (config.topics.getcarbonMonoxidePeakLevel) {
-                    characteristic_carbonMonoxidePeakLevel(service);
+                if (config.topics.getCarbonMonoxidePeakLevel) {
+                    characteristic_CarbonMonoxidePeakLevel(service);
                 }
             } else if( configType == 'valve' ) {
                 service = createOrReuseService( Service.Valve,  name, subtype );
