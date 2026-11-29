@@ -23,8 +23,6 @@ MQTT-ThingPlus supports Homebridge 2 and runs as the `mqttthingplus` platform. M
 {
   "platforms": [
     {
-      "platform": "mqttthingplus",
-      "name": "mqttthingplus",
       "devices": [
         {
           "type": "lightbulb",
