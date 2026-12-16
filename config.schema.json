@@ -454,28 +454,28 @@
                                     }
                                 },
                                 "getWatts": {
-                                    "description": "Topic used to notify mqttthing of 'current consumption' [Watts] (optional, Eve-App-only)",
+                                    "description": "Topic used to notify mqttthing of current consumption in Watts (optional; also exposed to Matter)",
                                     "condition": {
                                         "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
                                     },
                                     "type": "string"
                                 },
                                 "getVolts": {
-                                    "description": "Topic used to notify mqttthing of 'voltage' [Volts] (optional, Eve-App-only)",
+                                    "description": "Topic used to notify mqttthing of voltage in Volts (optional; also exposed to Matter)",
                                     "condition": {
                                         "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
                                     },
                                     "type": "string"
                                 },
                                 "getAmperes": {
-                                    "description": "Topic used to notify mqttthing of 'electricCurrent' [Amperes] (optional, Eve-App-only)",
+                                    "description": "Topic used to notify mqttthing of current in Amperes (optional; also exposed to Matter)",
                                     "condition": {
                                         "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
                                     },
                                     "type": "string"
                                 },
                                 "getTotalConsumption": {
-                                    "description": "Topic used to notify mqttthing of 'electricCurrent' [Amperes] (optional, Eve-App-only)",
+                                    "description": "Topic used to notify mqttthing of cumulative energy in kWh (optional; also exposed to Matter)",
                                     "condition": {
                                         "functionBody": "return ['outlet'].includes(model.devices[arrayIndices[0]].type);"
                                     },

@@ -135,6 +135,8 @@ The filter life level is used to indicate remaining filter life level in percent
 
 Air quality state can be `UNKNOWN`, `EXCELLENT`, `GOOD`, `FAIR`, `INFERIOR` or `POOR`. To use different values, specify them in **airQualityValues** in that order.
 
+When Matter is enabled, this device is exposed as a Matter Air Quality Sensor. If `getPM2_5Density` is configured, its PM2.5 reading is also exposed in µg/m³.
+
 For Air Quality History (in the Eve-App) you have to use `getVOCDensity` (Eve Room 2) or `getAirQualityPPM` (Eve Room 1).
 
 History records need to be cleared when Migrating from Room 1 to Room 2 because they are not compatible.
@@ -888,10 +890,10 @@ Set `confirmationPeriodms` to enable publishing confirmation for `setOn`/`getOn`
         "getOn":                "<topic to get the status>",
         "setOn":                "<topic to set the status>",
         "getInUse":             "<topic used to provide 'outlet is in use' feedback>",
-        "getWatts":             "<topic used to provide 'current consumption' [Watts] (optional, Eve-App-only)>",
-        "getVolts":             "<topic used to provide 'voltage' [Volts] (optional, Eve-App-only)>",
-        "getAmperes":           "<topic used to provide 'electricCurrent' [Amperes] (optional, Eve-App-only)>",
-        "getTotalConsumption":  "<topic used to provide 'totalConsumption' [kWh] (optional, Eve-App-only)>"
+        "getWatts":             "<topic used to provide current consumption in Watts (optional)>",
+        "getVolts":             "<topic used to provide voltage in Volts (optional)>",
+        "getAmperes":           "<topic used to provide current in Amperes (optional)>",
+        "getTotalConsumption":  "<topic used to provide cumulative energy in kWh (optional)>"
     },
     "integerValue": "true to use 1|0 instead of true|false default onValue and offValue",
     "onValue": "<value representing on (optional)>",
@@ -902,6 +904,8 @@ Set `confirmationPeriodms` to enable publishing confirmation for `setOn`/`getOn`
     "maxVolts": "<maximum voltage (optional)>"
 }
 ```
+
+When Matter is enabled, configured outlet measurement topics are also exposed through Matter's electrical power and energy measurement clusters. Values are converted from Watts, Volts, Amperes, and kWh to Matter's required units.
 
 
 ## Security System

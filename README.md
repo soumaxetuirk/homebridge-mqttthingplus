@@ -58,7 +58,7 @@ Configure the plugin in your homebridge `config.json` file. Most configuration s
 
 ### Matter
 
-When Matter is enabled for the Homebridge bridge, MQTT-ThingPlus also registers supported devices with Matter. No per-device Matter setting is needed. Current Matter mappings cover on/off and dimmable lights, switches, outlets, humidity and temperature sensors, motion sensors, contact sensors, and leak sensors. Other device types continue to be available in HomeKit and are skipped for Matter until a matching mapping is added. Matter support must be enabled in the Homebridge bridge settings; Matter and HomeKit are separate pairings.
+When Matter is enabled for the Homebridge bridge, MQTT-ThingPlus also registers supported devices with Matter. No per-device Matter setting is needed. Current Matter mappings cover on/off and dimmable lights, switches, outlets, humidity and temperature sensors, motion sensors, contact sensors, leak sensors, and air quality sensors. Air quality sensors expose PM2.5 when `getPM2_5Density` is configured. Outlet power, voltage, current, and cumulative energy measurements are included when their matching MQTT topics are configured. Other device types continue to be available in HomeKit and are skipped for Matter until a matching mapping is added. Matter support must be enabled in the Homebridge bridge settings; Matter and HomeKit are separate pairings.
 
 MQTT topics used fall into two categories:
 

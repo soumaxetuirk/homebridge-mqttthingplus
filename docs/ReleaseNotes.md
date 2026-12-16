@@ -3,7 +3,14 @@
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/MTpeMC)
 [![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
 
-# Homebridge MQTT-Thing: Release Notes
+# Homebridge MQTT-ThingPlus: Release Notes
+
+### Version 2.1.0
++ Require Homebridge 2.5.1 or later.
++ Expose air quality sensors and configured PM2.5 readings to Matter.
++ Expose configured outlet power, voltage, current, and cumulative energy measurements to Matter.
++ Convert outlet measurement values from Watts, Volts, Amperes, and kWh to Matter's units.
++ Update Matter state as new outlet measurements arrive over MQTT.
 
 ### Version 1.1.50
 + Allow use with Node.js 24 (thanks, rbswift)

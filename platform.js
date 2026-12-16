@@ -203,8 +203,33 @@ export class MQTTThingPlatform {
       const value = Number(state[key]);
       return Number.isFinite(value) ? Math.round(value * scale) : null;
     };
+    const getDecimal = (key) => {
+      const value = Number(state[key]);
+      return Number.isFinite(value) ? value : null;
+    };
     const bool = (key) => !!state[key];
     const canMatterRgbColor = !!(config.topics?.setRGB || config.topics?.setRGBW || config.topics?.setRGBWW);
+    const outletClusters = { onOff: { onOff: bool('on') } };
+    if (config.type === 'outlet') {
+      const powerMeasurement = {};
+      if (config.topics?.getWatts) powerMeasurement.activePower = getNumber('currentConsumption', 1000) ?? 0;
+      if (config.topics?.getVolts) powerMeasurement.voltage = getNumber('voltage', 1000) ?? 0;
+      if (config.topics?.getAmperes) powerMeasurement.activeCurrent = getNumber('electricCurrent', 1000) ?? 0;
+      if (Object.keys(powerMeasurement).length) outletClusters.electricalPowerMeasurement = powerMeasurement;
+
+      if (config.topics?.getTotalConsumption || (config.history && config.topics?.getWatts)) {
+        outletClusters.electricalEnergyMeasurement = {
+          cumulativeEnergyImported: { energy: getNumber('totalConsumption', 1_000_000) ?? 0 },
+        };
+      }
+    }
+    const airQualityClusters = { airQuality: { airQuality: 0 } };
+    if (config.topics?.getPM2_5Density) {
+      airQualityClusters.pm25ConcentrationMeasurement = {
+        measuredValue: getDecimal('pm2_5density'),
+        measurementUnit: 4,
+      };
+    }
     const basicLight = () => config.topics?.setBrightness
       ? ['DimmableLight', { onOff: { onOff: bool('on') }, levelControl: { currentLevel: Math.max(1, getNumber('brightness', 2.54) ?? 254), minLevel: 1, maxLevel: 254 } }]
       : ['OnOffLight', { onOff: { onOff: bool('on') } }];
@@ -255,12 +280,13 @@ export class MQTTThingPlatform {
       // MQTT-Thing's HomeKit "switch" is a controllable relay, so expose it
       // as an on/off Matter outlet rather than a physical Matter switch input.
       switch: ['OnOffOutlet', { onOff: { onOff: bool('on') } }],
-      outlet: ['OnOffOutlet', { onOff: { onOff: bool('on') } }],
+      outlet: ['OnOffOutlet', outletClusters],
       humiditySensor: ['HumiditySensor', { relativeHumidityMeasurement: { measuredValue: getNumber('currentRelativeHumidity', 100) } }],
       temperatureSensor: ['TemperatureSensor', { temperatureMeasurement: { measuredValue: getNumber('currentTemperature', 100) } }],
       motionSensor: ['MotionSensor', { occupancySensing: { occupancy: { occupied: bool('motionDetected') }, occupancySensorType: 0, occupancySensorTypeBitmap: { pir: true } } }],
       contactSensor: ['ContactSensor', { booleanState: { stateValue: bool('contactSensorState') } }],
       leakSensor: ['LeakSensor', { booleanState: { stateValue: bool('leakDetected') } }],
+      airQualitySensor: ['AirQualitySensor', airQualityClusters],
     }[config.type];
 
     if (!descriptor || !matter.deviceTypes[descriptor[0]]) return null;
@@ -268,7 +294,7 @@ export class MQTTThingPlatform {
     const [type, clusters] = descriptor;
     const updateMatter = (property, value) => {
       const update = matterUpdateFor(config.type, property, value, thing.getState());
-      if (update) {
+      if (update && Object.hasOwn(clusters, update.cluster)) {
         if (!this.matterRegistered) {
           const pending = this.pendingMatterUpdates.get(uuid) || {};
           pending[update.cluster] = { ...pending[update.cluster], ...update.state };
@@ -380,6 +406,11 @@ function matterUpdateFor(type, property, value, currentState = {}) {
     motionDetected: ['occupancySensing', { occupancy: { occupied: !!value } }],
     contactSensorState: ['booleanState', { stateValue: !!value }],
     leakDetected: ['booleanState', { stateValue: !!value }],
+    currentConsumption: ['electricalPowerMeasurement', { activePower: Math.round(Number(value) * 1000) }],
+    voltage: ['electricalPowerMeasurement', { voltage: Math.round(Number(value) * 1000) }],
+    electricCurrent: ['electricalPowerMeasurement', { activeCurrent: Math.round(Number(value) * 1000) }],
+    totalConsumption: ['electricalEnergyMeasurement', { cumulativeEnergyImported: { energy: Math.round(Number(value) * 1_000_000) } }],
+    pm2_5density: ['pm25ConcentrationMeasurement', { measuredValue: Number(value) }],
   };
   const mapping = mappings[property];
   if (!mapping) return null;
@@ -396,6 +427,11 @@ function matterUpdateFor(type, property, value, currentState = {}) {
     motionDetected: ['motionSensor'],
     contactSensorState: ['contactSensor'],
     leakDetected: ['leakSensor'],
+    currentConsumption: ['outlet'],
+    voltage: ['outlet'],
+    electricCurrent: ['outlet'],
+    totalConsumption: ['outlet'],
+    pm2_5density: ['airQualitySensor'],
   };
   if (!eligible[property].includes(type) || (typeof value === 'number' && !Number.isFinite(value))) return null;
   return { cluster: mapping[0], state: mapping[1] };
